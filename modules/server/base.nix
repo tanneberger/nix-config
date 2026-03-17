@@ -38,7 +38,7 @@
     git
     htop
     tmux
-    vim_configurable
+    vim-full
     wget
     neovim
   ];

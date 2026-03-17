@@ -16,7 +16,7 @@
     enable = true;
     hostName = "cloud.tanneberger.me";
     https = true;
-    package = pkgs.nextcloud30;
+    package = pkgs.nextcloud32;
     config = {
       dbtype = "pgsql";
       dbname = "nextcloud";

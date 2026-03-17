@@ -107,6 +107,7 @@
             ./modules/server/bahnbingo.nix
             ./modules/server/poettering.nix
             ./modules/server/website.nix
+            ./modules/server/firefly-iii.nix
             sops-nix.nixosModules.sops
             bahnbingo.nixosModules.default
             microvm.nixosModules.host

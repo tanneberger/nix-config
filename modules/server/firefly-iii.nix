@@ -18,7 +18,17 @@
     virtualHost = "firefly.tanneberger.me";
   };
 
+  services.firefly-iii-data-importer = {
+    enable = true;
+    virtualHost = "firefly-import.tanneberger.me";
+  };
+
   services.nginx.virtualHosts.${config.services.firefly-iii.virtualHost} = {
+    forceSSL = true;
+    enableACME = true;
+  };
+
+  services.nginx.virtualHosts.${config.services.firefly-iii-data-importer.virtualHost} = {
     forceSSL = true;
     enableACME = true;
   };
@@ -34,9 +44,5 @@
     #  group = "nginx";
     #  sopsFile = ../secrets.yaml;
     #};
-  };
-
-  environment.persistence = {
-    "/persist".directories = ["/var/lib/firefly-iii"];
   };
 }
