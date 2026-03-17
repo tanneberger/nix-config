@@ -1,6 +1,7 @@
 keys:
-  - &revol-xut 91EBE87016391323642A6803B966009D57E69CC6
+  - &revol-xut 410557B53AB36C5515BD4445B86AAA8C969B2351
   - &bothe age1vw8k7hsj26rmm3aehcxpnue0m43stwlwhxdk5tzvw3zvuvxxcyaq233555
+  - &schroedinger age12ftu76knsr7utvshqrrvnfr3dwusq7kqjemt3rhr8l4ccfmu25lqc3cdl5
 creation_rules:
   - path_regex: secrets/bothe\.yaml$
     key_groups:
@@ -8,4 +9,10 @@ creation_rules:
       - *revol-xut
       age:
       - *bothe
+  - path_regex: secrets/schroedinger\.yaml$
+    key_groups:
+    - pgp:
+      - *revol-xut
+      age:
+      - *schroedinger
 

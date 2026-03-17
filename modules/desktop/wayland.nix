@@ -110,9 +110,13 @@
       # Somehow xdg.portal services do not really work for me.
       # Instead I re-start xdg-desktop-portal and xdg-desktop-portal wlr from sway itself
       xdg-desktop-portal
-      xdg-desktop-portal-wlr
     ];
   };
+
+  xdg.portal.extraPortals = [
+      pkgs.xdg-desktop-portal-wlr
+      pkgs.xdg-desktop-portal-gtk
+  ];
 
   xdg.portal.enable = true;
   xdg.portal.wlr.enable = true;

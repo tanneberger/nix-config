@@ -14,6 +14,10 @@
     "phpstorm"
   ];
 
+  programs.firefox = {
+    enable = true;
+  };
+
   home.packages = with pkgs; [
     inxi # system information 
     gcc # gnu compiler collection
@@ -109,7 +113,8 @@
     cmake
     inspectrum
     gqrx
-    jdk17_headless
+    javaPackages.compiler.openjdk21
+    #jdk21_headless
     gdb
     rr
     nerd-fonts.terminess-ttf
@@ -128,6 +133,9 @@
     qgis
     wget
     prismlauncher
+    typst
+    typewriter
+    nheko
   ];
   programs.gpg = {
     enable = true;

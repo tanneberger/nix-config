@@ -53,18 +53,13 @@
       inputs.nixvim.follows = "nixvim";
       inputs.nixvim-stable.follows = "nixvim";
     };
-    shikane = {
-      url = "gitlab:w0lff/shikane";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
-  outputs = { self, nixpkgs, home-manager, sops-nix, nixos-hardware, fenix, c3d2-user-module, bahnbingo, poettering, microvm, website, nvim, shikane, ... }@inputs:
+  outputs = { self, nixpkgs, home-manager, sops-nix, nixos-hardware, fenix, c3d2-user-module, bahnbingo, poettering, microvm, website, nvim, ... }@inputs:
     let
       buildSystem = nixpkgs.lib.nixosSystem;
     in
     {
       packages."aarch64-linux".einstein = self.nixosConfigurations.einstein.config.system.build.sdImage;
-      #packages."x86_64-linux".schroedinger = self.nixosConfigurations.schroedinger.config.system.build.vm;
 
       nixosConfigurations = {
         bothe = buildSystem rec {
@@ -75,9 +70,9 @@
             sops-nix.nixosModules.sops
             nixos-hardware.nixosModules.framework-13-7040-amd
             c3d2-user-module.nixosModule
-            #shikane.nixosModule
             ./hosts/bothe/configuration.nix
             ./hosts/bothe/network.nix
+            ./modules/desktop/printing.nix
             #./modules/desktop/wayland.nix
             ./modules/desktop/gnome.nix
             ./modules/desktop/gnupg.nix

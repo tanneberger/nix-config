@@ -10,6 +10,9 @@ in
     ./udev.nix
   ];
 
+  nixpkgs.config.permittedInsecurePackages = [
+    "olm-3.2.16"
+  ];
   nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
     "steam"
     "steam-original"
@@ -111,6 +114,7 @@ in
       open-sans
       berkeley-mono
       noto-fonts
+      texlivePackages.cm
     ];
   };
 
@@ -131,6 +135,7 @@ in
       home-manager # managing homespace and user software
       alsa-utils # audio control
       pinentry-gnome3 # password entry window required for gpg
+      xdg-desktop-portal-gnome
       dconf # required by paprefs
       nix-index # indexing nix packages
       mpd # music player daemon
@@ -154,11 +159,13 @@ in
       udiskie
       nodejs
       ninja
+      nheko # matrix client
 
       termusic # nice music player
       nix-output-monitor # fancy output  for nix build
 
       # different common fonts for icons 
+      font-manager #important for LF vscode
       unicode-emoji
       jetbrains.clion
       jetbrains.idea-ultimate
@@ -167,6 +174,7 @@ in
       discord
       neovim
       firefox
+      (pkgs.wrapFirefox (pkgs.firefox-unwrapped.override { pipewireSupport = true;}) {})
       direnv
       nix-direnv
       chromium
@@ -174,6 +182,8 @@ in
       binutils-unwrapped-all-targets
       imagemagick
       openssl
+      zlib
+      opentelemetry-cpp
       pkg-config
       nodePackages_latest.pnpm
       passExtensions.pass-genphrase
@@ -183,7 +193,6 @@ in
       passExtensions.pass-update
       (pass.withExtensions (ext: with ext; [ pass-otp pass-import pass-genphrase pass-update pass-tomb ]))
       fontconfig
-      openjdk17-bootstrap
       font-manager # this is required for the lf vscode extension to work
       ripgrep
       fenix.stable.completeToolchain
@@ -207,12 +216,12 @@ in
     rtl-sdr.enable = true;
   };
 
-  virtualisation.libvirtd = {
-    qemu = {
-      package = pkgs.qemu_kvm; # only emulates host arch, smaller download
-      swtpm.enable = true; # allows for creating emulated TPM
-    };
-  };
+  #virtualisation.libvirtd = {
+  #  qemu = {
+  #    package = pkgs.qemu_kvm; # only emulates host arch, smaller download
+  #    swtpm.enable = true; # allows for creating emulated TPM
+  #  };
+  #};
 
   environment.pathsToLink = [
     "/share/nix-direnv"
@@ -242,8 +251,5 @@ in
     enable = true;
     package = pkgs.firefox;
   };
-  services.blueman.enable = true;
-  hardware.bluetooth.enable = true; # enables support for Bluetooth
-  hardware.bluetooth.powerOnBoot = true;
 }
 
