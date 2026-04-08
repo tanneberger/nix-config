@@ -20,6 +20,7 @@
 
   services.firefly-iii-data-importer = {
     enable = true;
+    enableNginx = true;
     virtualHost = "firefly-import.tanneberger.me";
   };
 

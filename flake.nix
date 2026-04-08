@@ -73,8 +73,8 @@
             ./hosts/bothe/configuration.nix
             ./hosts/bothe/network.nix
             ./modules/desktop/printing.nix
-            #./modules/desktop/wayland.nix
-            ./modules/desktop/gnome.nix
+            ./modules/desktop/wayland.nix
+            #./modules/desktop/gnome.nix
             ./modules/desktop/gnupg.nix
             ./modules/desktop/base.nix
             ./modules/server/sops.nix
@@ -108,6 +108,9 @@
             ./modules/server/poettering.nix
             ./modules/server/website.nix
             ./modules/server/firefly-iii.nix
+            ./sops.nix
+            ./nginx.nix
+
             sops-nix.nixosModules.sops
             bahnbingo.nixosModules.default
             microvm.nixosModules.host
@@ -121,6 +124,32 @@
               ];
               microvm.autostart = [
                 "nextcloud-vm"
+              ];
+            }
+          ];
+        };
+        saxnet = buildSystem {
+          system = "x86_64-linux";
+          specialArgs = { inherit inputs; };
+          modules = [
+            #./hosts/schroedinger/configuration.nix
+            ./modules/server/base.nix
+            "${nixpkgs}/nixos/modules/installer/cd-dvd/installation-cd-minimal.nix"
+            #./modules/server/nextcloud.nix
+            #./modules/server/bahnbingo.nix
+            #./modules/server/poettering.nix
+            #./modules/server/website.nix
+            #./modules/server/firefly-iii.nix
+            #sops-nix.nixosModules.sops
+            #bahnbingo.nixosModules.default
+            #microvm.nixosModules.host
+            {
+              nixpkgs.overlays = [
+                #bahnbingo.overlays.default
+                #(_final: _prev: {
+                #  poettering = poettering;
+                #})
+                #website.overlays.default
               ];
             }
           ];

@@ -93,12 +93,14 @@
     jetbrains.pycharm-community
     #clang
 
-    #rustup
 
     # rust development
     #cargo
-    #rustc
     rustup
+    libclang
+    rust-bindgen
+    libcxx
+    #rustc
     #clippy # linter and smell checker
     #rustfmt # auto-formatter
     gef
@@ -136,6 +138,9 @@
     typst
     typewriter
     nheko
+    xdg-desktop-portal-gnome
+    zlib
+    zlib.dev
   ];
   programs.gpg = {
     enable = true;

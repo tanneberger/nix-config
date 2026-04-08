@@ -1,10 +1,5 @@
 { pkgs, ... }: {
 
-  imports = [
-    ./sops.nix
-    ./nginx.nix
-  ];
-
   users.users.root = {
     openssh.authorizedKeys.keyFiles = [
       ../../keys/ssh/revol-xut

@@ -136,6 +136,7 @@ in
       alsa-utils # audio control
       pinentry-gnome3 # password entry window required for gpg
       xdg-desktop-portal-gnome
+      #xdg-desktop-portal-wlr
       dconf # required by paprefs
       nix-index # indexing nix packages
       mpd # music player daemon
@@ -173,8 +174,6 @@ in
       jetbrains.webstorm
       discord
       neovim
-      firefox
-      (pkgs.wrapFirefox (pkgs.firefox-unwrapped.override { pipewireSupport = true;}) {})
       direnv
       nix-direnv
       chromium
@@ -209,7 +208,15 @@ in
       mill
       wofi
       wl-clipboard
+      zlib
     ];
+
+  environment = {
+    sessionVariables = {
+      LD_LIBRARY_PATH = "${pkgs.stdenv.cc.cc.lib}/lib";
+    };
+  };
+
 
   hardware = {
     hackrf.enable = true;
@@ -245,11 +252,6 @@ in
     ssh = {
       startAgent = false;
     };
-  };
-
-  programs.firefox = {
-    enable = true;
-    package = pkgs.firefox;
   };
 }
 
