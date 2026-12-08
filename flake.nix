@@ -110,6 +110,7 @@
             ./modules/server/bahnbingo.nix
             ./modules/server/poettering.nix
             ./modules/server/website.nix
+            ./modules/server/dcc.nix
             ./modules/server/firefly-iii.nix
             ./sops.nix
             ./nginx.nix
