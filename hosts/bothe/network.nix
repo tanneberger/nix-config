@@ -1,4 +1,4 @@
-{ config, ... }: {
+{ config, pkgs, ... }: {
 
   sops.secrets = {
     "wg-zw-seckey" = {
@@ -27,8 +27,15 @@
     wireguard.enable = true;
 
     networkmanager = {
-      wifi.scanRandMacAddress = false;
       enable = true;
+      wifi = {
+        backend = "wpa_supplicant";
+        powersave = true;
+      };
+      # necessary to allow eduVPN to function correctly
+      plugins = with pkgs; [ networkmanager-openvpn ];
     };
   };
+
+  users.users.tanneberger.extraGroups = [ "networkmanager" ];
 }

@@ -12,12 +12,14 @@ in
 
   nixpkgs.config.permittedInsecurePackages = [
     "olm-3.2.16"
+    "openclaw-2026.5.7"
+    "clion-2026.2.4.1"
   ];
   nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
     "steam"
     "steam-original"
     "clion"
-    "idea-ultimate"
+    "idea"
     "rust-rover"
     "webstorm"
     "zoom"
@@ -37,7 +39,7 @@ in
     "de_DE.UTF-8/UTF-8"
   ];
 
-  time.timeZone = "Europe/Berlin";
+  time.timeZone = "America/Los_Angeles";
 
   users.users.tanneberger = {
     isNormalUser = true;
@@ -62,7 +64,9 @@ in
 
   # networking.proxy.default = "http://user:password@proxy:port/";
   # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
-  environment.sessionVariables = { GTK_THEME = "Adwaita:dark"; };
+  environment.sessionVariables = {
+    GTK_THEME = "Adwaita:dark";
+  };
   programs.nix-ld.enable = true;
   programs.nix-ld.libraries = with pkgs; [ libelf ];
   nix = {
@@ -72,6 +76,21 @@ in
       "nixos-config=/etc/nixos/configuration.nix"
     ];
     settings = {
+      trusted-substituters = [
+        "https://gradient.c3d2.de/cache/main"
+        "https://nix-cache.fossi-foundation.org"
+        "https://ros.cachix.org" #TODO: remove me
+      ];
+      substituters = [
+        "https://gradient.c3d2.de/cache/main?priority=100"
+        "https://nix-cache.fossi-foundation.org"
+        "https://ros.cachix.org" #TODO: remove me
+      ];
+      trusted-public-keys = [
+        "gradient.c3d2.de-main:Huerx2/tXWXB+5C3nxkOLZtYYF5odPVudhhUDEc+BmA="
+        "nix-cache.fossi-foundation.org:3+K59iFwXqKsL7BNu6Guy0v+uTlwsxYQxjspXzqLYQs="
+        "ros.cachix.org-1:dSyZxI8geDCJrwgvCOHDoAfOm5sV1wCPjBkKL+38Rvo=" #TODO: remove me
+      ];
       auto-optimise-store = true;
     };
     extraOptions = ''
@@ -107,6 +126,7 @@ in
       };
     };
     packages = with pkgs; [
+      poppins
       dejavu_fonts
       font-awesome
       stix-two
@@ -115,6 +135,10 @@ in
       berkeley-mono
       noto-fonts
       texlivePackages.cm
+      nerd-fonts.ubuntu-mono
+      nerd-fonts.ubuntu
+      ubuntu-sans
+      montserrat
     ];
   };
 
@@ -123,7 +147,7 @@ in
 
   environment.systemPackages =
     let
-      pythonEnv = pkgs.python312.withPackages (p: with p; [
+      pythonEnv = pkgs.python314.withPackages (p: with p; [
         pyserial
       ]);
     in
@@ -135,7 +159,6 @@ in
       home-manager # managing homespace and user software
       alsa-utils # audio control
       pinentry-gnome3 # password entry window required for gpg
-      xdg-desktop-portal-gnome
       #xdg-desktop-portal-wlr
       dconf # required by paprefs
       nix-index # indexing nix packages
@@ -169,7 +192,7 @@ in
       font-manager #important for LF vscode
       unicode-emoji
       jetbrains.clion
-      jetbrains.idea-ultimate
+      jetbrains.idea
       jetbrains.rust-rover
       jetbrains.webstorm
       discord
@@ -184,7 +207,6 @@ in
       zlib
       opentelemetry-cpp
       pkg-config
-      nodePackages_latest.pnpm
       passExtensions.pass-genphrase
       passExtensions.pass-import
       passExtensions.pass-otp
@@ -204,11 +226,18 @@ in
       verilator
       sbt
       scala-cli
-      scala 
+      scala
       mill
       wofi
       wl-clipboard
       zlib
+      eduvpn-client
+      tor-browser
+      nerd-fonts.ubuntu-mono
+      nerd-fonts.ubuntu
+      ubuntu-sans
+      xdg-desktop-portal-gtk
+      cargo 
     ];
 
   environment = {
@@ -253,5 +282,17 @@ in
       startAgent = false;
     };
   };
-}
+  programs.dconf.enable = true;
+  # Enable XDG Portals
+  xdg.portal = {
+    enable = true;
+    # If you aren't on GNOME/KDE, you might need a specific portal backend:
+    extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+  };
 
+  # Force Qt to use the portal
+  environment.variables = {
+    QT_QPA_PLATFORMTHEME = "xdgdesktopportal";
+  };
+}
+  

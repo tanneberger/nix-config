@@ -29,7 +29,7 @@
     #enableBashIntegration = true;
     #pinentryFlavor = "gtk2";
     #pinentryPackage = pkgs.pinentry-curses;
-    pinentryPackage = pkgs.pinentry-gtk2;
+    pinentryPackage = pkgs.pinentry-gnome3;
   };
   services.udev.packages = with pkgs; [
     yubikey-personalization

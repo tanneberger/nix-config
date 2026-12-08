@@ -1,4 +1,4 @@
-{config, ...}: {
+{ config, ... }: {
   services.firefly-iii = {
     enable = true;
     settings = {

@@ -3,17 +3,6 @@
   home.homeDirectory = "/home/tanneberger";
   home.stateVersion = "24.05";
 
-  # Allow clion as unfree package
-  nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
-    "clion"
-    "pycharm-community"
-    "steam"
-    "steam-original"
-    "zoom"
-    "vscode"
-    "phpstorm"
-  ];
-
   programs.firefox = {
     enable = true;
   };
@@ -60,16 +49,14 @@
     notmuch-mutt # notmuch integration for mutt
     isync # email sync
     dino # better xmpp client
-    silver-searcher # pretty alternative to rgrep
+    silver-searcher-ng # pretty alternative to rgrep
     tree # prinint tree of directory
-    signal-desktop
+    #signal-desktop
     fd # quick find
     alacritty # terminal emulator
-    zotero # library managment
     thunderbird # email client
     zathura # minimal pdf viewer
     bat # is cat but nicer
-    blueberry # bluetooth manager
     sops # secrets manager
 
     # networking tools
@@ -90,13 +77,12 @@
     rsync # file transfer
     wdisplays # configuring wayland displays
     texmaker
-    jetbrains.pycharm-community
-    #clang
-
+    libreoffice
+    zed-editor
 
     # rust development
     #cargo
-    rustup
+    #rustup
     libclang
     rust-bindgen
     libcxx
@@ -104,7 +90,7 @@
     #clippy # linter and smell checker
     #rustfmt # auto-formatter
     gef
-    # rust-analyzer
+    #rust-analyzer
     # rust-analyzer-unwrapped
 
     # spelling
@@ -116,31 +102,42 @@
     inspectrum
     gqrx
     javaPackages.compiler.openjdk21
+    #openjdk21_headless
     #jdk21_headless
     gdb
     rr
     nerd-fonts.terminess-ttf
+    poppins
     departure-mono
     cm_unicode # Computer Modern
     vscode
     yarn
     inkscape
-    zotero
     kicad
     freecad
-    element-desktop
     protobuf
     obsidian
     libreoffice
-    qgis
+    (symlinkJoin {
+      name = "qgis-wrapped";
+      paths = [ qgis ];
+      nativeBuildInputs = [ makeWrapper ];
+      postBuild = ''
+        wrapProgram $out/bin/qgis \
+          --prefix XDG_DATA_DIRS : "${gtk3}/share/gsettings-schemas/${gtk3.name}" \
+          --prefix XDG_DATA_DIRS : "${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}"
+      '';
+    })
     wget
     prismlauncher
     typst
-    typewriter
-    nheko
-    xdg-desktop-portal-gnome
+    typesetter
     zlib
     zlib.dev
+    claude-code
+    claude-monitor
+    opencode
+    delta
   ];
   programs.gpg = {
     enable = true;
@@ -161,8 +158,8 @@
       enable = true;
     };
     ssh = {
-      forwardAgent = true;
       enable = true; # ssh
+      settings."*".ForwardAgent = true;
       matchBlocks = {
         "redneck" = {
           hostname = "128.32.171.201";
@@ -223,13 +220,30 @@
     };
 
     git = {
-      # versioning program
       enable = true;
-      userName = "tanneberger";
-      userEmail = "github@tanneberger.me";
-
       signing = {
         key = "410557B53AB36C5515BD4445B86AAA8C969B2351";
+      };
+      settings = {
+        user.name = "tanneberger";
+        user.email = "github@tanneberger.me";
+        core.pager = "delta";
+        merge.conflictstyle = "zdiff3";
+        merge.tool = "delta";
+        mergetool.prompt = false;
+        mergetool.keepBackup = false;
+        "mergetool \"delta\"".cmd = "delta --navigate \"$LOCAL\" \"$REMOTE\"";
+      };
+    };
+
+    delta = {
+      enable = true;
+      enableGitIntegration = true;
+      options = {
+        navigate = true;
+        light = false;
+        side-by-side = true;
+        line-numbers = true;
       };
     };
 
@@ -259,7 +273,7 @@
         v = "${pkgs.neovim}/bin/nvim";
         vim = "${pkgs.neovim}/bin/nvim";
       };
-      initExtra = ''
+      initContent = ''
         bindkey "^[[1;5C" forward-word
         bindkey "^[[1;5D" backward-word
 
@@ -290,12 +304,6 @@
         };
       };
     };
-  };
-  home.sessionVariables = {
-    MOZ_ENABLE_WAYLAND = "1";
-    MOZ_USE_XINPUT2 = "1";
-    XDG_SESSION_TYPE = "wayland";
-    XDG_CURRENT_DESKTOP = "sway";
   };
 }
 

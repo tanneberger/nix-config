@@ -32,11 +32,11 @@
       max-jobs = 6;
     };
 
-
     distributedBuilds = true;
     extraOptions = ''
       builders-use-substitutes = true
       extra-experimental-features = impure-derivations ca-derivations
+      !include /home/tanneberger/.temp/github-access-token
     '';
   };
 
@@ -72,6 +72,7 @@
   hardware.flipperzero.enable = true;
 
   #boot.binfmt.emulatedSystems = [ "riscv32-linux" ];
+  boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
 
   services.udev.extraRules = ''
     # MCH2022 Badge

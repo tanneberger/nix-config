@@ -1,26 +1,26 @@
 { pkgs, ... }: {
+  # Enable the xpadneo driver for Xbox wireless controllers
+  hardware.xpadneo.enable = true;
 
+  # Disable Bluetooth ERTM to prevent connection loops
+  boot.extraModprobeConfig = ''
+    options bluetooth disable_ertm=Y
+  '';
+  
   hardware.bluetooth = {
   enable = true;
-  powerOnBoot = false;
+  powerOnBoot = true;
   settings = {
     General = {
-      # Shows battery charge of connected devices on supported
-      # Bluetooth adapters. Defaults to 'false'.
       Experimental = true;
-      # When enabled other devices can connect faster to us, however
-      # the tradeoff is increased power consumption. Defaults to
-      # 'false'.
       FastConnectable = true;
+      Privacy = "off";
     };
     Policy = {
-      # Enable all controllers when they are found. This includes
-      # adapters present on start as well as adapters that are plugged
-      # in later on. Defaults to 'true'.
       AutoEnable = true;
     };
   };
 };
-services.blueman.enable = true;
 
+  #services.blueman.enable = true;
 }

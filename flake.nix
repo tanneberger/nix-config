@@ -1,10 +1,10 @@
 {
-  description = "revol-xut's NixOS and Home Mananger configurations";
+  description = "Tassilos funky, shitty legacy nix config";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     home-manager = {
-      url = "github:nix-community/home-manager/release-25.11";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     sops-nix = {
@@ -17,7 +17,6 @@
     };
     nixos-hardware = {
       url = "github:NixOS/nixos-hardware/master";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
     fenix = {
       url = "github:nix-community/fenix/monthly";
@@ -40,21 +39,17 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nixvim = {
-      url = "github:nix-community/nixvim/nixos-25.11";
+      url = "github:nix-community/nixvim/nixos-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
-      inputs.home-manager.follows = "home-manager";
     };
     nvim = {
       url = "github:NuschtOS/nvim.nix";
       inputs.nixpkgs.follows = "nixpkgs";
-      inputs.nixpkgs-stable.follows = "nixpkgs";
-      inputs.home-manager.follows = "home-manager";
-      inputs.home-manager-stable.follows = "home-manager";
       inputs.nixvim.follows = "nixvim";
-      inputs.nixvim-stable.follows = "nixvim";
     };
+    nix-openclaw.url = "github:openclaw/nix-openclaw";
   };
-  outputs = { self, nixpkgs, home-manager, sops-nix, nixos-hardware, fenix, c3d2-user-module, bahnbingo, poettering, microvm, website, nvim, ... }@inputs:
+  outputs = { self, nixpkgs, home-manager, sops-nix, nixos-hardware, fenix, c3d2-user-module, bahnbingo, poettering, microvm, website, nvim, nix-openclaw, ... }@inputs:
     let
       buildSystem = nixpkgs.lib.nixosSystem;
     in
@@ -73,14 +68,16 @@
             ./hosts/bothe/configuration.nix
             ./hosts/bothe/network.nix
             ./modules/desktop/printing.nix
-            ./modules/desktop/wayland.nix
-            #./modules/desktop/gnome.nix
+            #./modules/desktop/wayland.nix
+            ./modules/desktop/gnome.nix
+            ./modules/desktop/bluetooth.nix
             ./modules/desktop/gnupg.nix
             ./modules/desktop/base.nix
             ./modules/server/sops.nix
             {
               nixpkgs.overlays = [
                 fenix.overlays.default
+                nix-openclaw.overlays.default
               ];
 
               c3d2.audioStreaming = true;
@@ -90,9 +87,15 @@
               home-manager.extraSpecialArgs = { inherit system inputs; };
               home-manager.users.tanneberger = {
                 imports = [
+                  nix-openclaw.homeManagerModules.openclaw
                   nvim.homeManagerModules.nvim
                   ./modules/desktop/home.nix
                 ];
+                programs.openclaw = {
+                  enable = true;
+                  # Optional: Add runtime plugins like discord, telegram, etc.
+                  # runtimePlugins = [ "discord" ];
+                };
               };
             }
           ];

@@ -1,10 +1,16 @@
-{ pkgs, ... }: {
+{ pkgs, ... }: let
+  webpage = builtins.fetchGit {
+    url = "https://github.com/determinsitic-computers/website";
+    rev = ""; # exact commit hash
+  };  
+
+in {
   services = {
     nginx = {
       enable = true;
       recommendedProxySettings = true;
       virtualHosts = {
-        "tanneberger.me" = {
+        "deterministic.computer" = {
           enableACME = true;
           forceSSL = true;
           http2 = true;
@@ -12,16 +18,6 @@
             "/" = {
               index = "index.html";
               root = "${pkgs.website}/html";
-            };
-          };
-        };
-        "files.tanneberger.me" = {
-          enableACME = true;
-          forceSSL = true;
-          http2 = true;
-          locations = {
-            "/" = {
-              root = "/var/lib/ftp/";
             };
           };
         };
